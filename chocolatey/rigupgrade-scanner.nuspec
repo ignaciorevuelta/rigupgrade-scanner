@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>rigupgrade-scanner</id>
+    <version>1.0.0</version>
+    <title>RigUpgrade Scanner</title>
+    <authors>Ignacio Revuelta Bracero</authors>
+    <owners>Nuberona</owners>
+    <projectUrl>https://rigupgrade.com/en/</projectUrl>
+    <packageSourceUrl>https://github.com/ignaciorevuelta/rigupgrade-scanner/tree/main/chocolatey</packageSourceUrl>
+    <projectSourceUrl>https://github.com/ignaciorevuelta/rigupgrade-scanner</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/ignaciorevuelta/rigupgrade-scanner/issues</bugTrackerUrl>
+    <iconUrl>https://rigupgrade.com/icon-192.png</iconUrl>
+    <licenseUrl>https://github.com/ignaciorevuelta/rigupgrade-scanner/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <tags>ram ssd memory upgrade hardware compatibility scanner portable foss</tags>
+    <summary>Shows which RAM and SSD upgrades fit your PC, for any brand.</summary>
+    <description><![CDATA[RigUpgrade Scanner reads your PC's memory and storage and opens a report with the RAM and SSDs that are compatible with it: type (DDR3/DDR4/DDR5), DIMM or SO-DIMM, speed, free slots, maximum capacity, and NVMe or SATA with its PCIe generation. For about 950 motherboards and brand-name laptops it checks the data against the manufacturer's spec sheet. When something can't be known from Windows, such as whether an M.2 slot is free, the report says so instead of guessing.
+
+It works for every brand, needs no install or admin rights, and never connects to the internet: the data travels after the # in the address, which browsers never send to any server. Digitally signed and open source (MIT).
+
+Run `RigUpgradeScanner` to scan.]]></description>
+    <releaseNotes>https://github.com/ignaciorevuelta/rigupgrade-scanner/releases/tag/v1.0.0</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
