@@ -32,7 +32,8 @@ func TestBusFromPath(t *testing.T) {
 			t.Errorf("busFromPath(%s) = %q, want %q", c[0], got, c[2])
 		}
 	}
-	if !skipBlock("loop3") || skipBlock("sda") || skipBlock("nvme0n1") {
+	if !skipBlock("loop3") || !skipBlock("nvme0c0n1") || !skipBlock("mmcblk0boot0") || !skipBlock("mmcblk0rpmb") ||
+		skipBlock("sda") || skipBlock("nvme0n1") || skipBlock("mmcblk0") {
 		t.Error("skipBlock")
 	}
 }

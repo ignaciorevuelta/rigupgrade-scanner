@@ -3,6 +3,7 @@ package main
 // Pure helpers for the Linux scanner, kept free of OS calls so they are tested on any platform.
 
 import (
+	"regexp"
 	"strconv"
 	"strings"
 )
@@ -49,8 +50,15 @@ func busFromPath(name, path string) string {
 	return "other"
 }
 
+// Hidden NVMe multipath paths (nvme0c0n1) and eMMC boot/RPMB areas (mmcblk0boot0) are parts
+// of a drive already listed, not drives of their own.
+var partOfDrive = regexp.MustCompile(`^(nvme\d+c\d+n\d+|mmcblk\d+(boot\d+|rpmb))$`)
+
 // skipBlock is true for block devices that are never real drives.
 func skipBlock(name string) bool {
+	if partOfDrive.MatchString(name) {
+		return true
+	}
 	for _, p := range []string{"loop", "ram", "zram", "dm-", "md", "sr", "nbd", "fd"} {
 		if strings.HasPrefix(name, p) {
 			return true

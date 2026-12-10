@@ -14,7 +14,7 @@ type PCIe struct {
 
 type Disk struct {
 	Model     string `json:"model,omitempty"`
-	Bus       string `json:"bus"`     // sata, nvme, usb, ata, sas, raid, sd, other
+	Bus       string `json:"bus"`     // sata, nvme, usb, ata, atapi, scsi, sas, raid, sd, mmc, other
 	SSD       *bool  `json:"ssd"`     // nil = unknown
 	SizeGB    int    `json:"size_gb"` // decimal GB, 0 = unknown
 	Removable bool   `json:"removable,omitempty"`

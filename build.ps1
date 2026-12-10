@@ -40,5 +40,6 @@ try {
     }
     Get-FileHash -Algorithm SHA256 $Out | Format-List Hash, Path
 } finally {
+    Remove-Item Env:GOOS, Env:GOARCH, Env:CGO_ENABLED -ErrorAction SilentlyContinue
     Pop-Location
 }

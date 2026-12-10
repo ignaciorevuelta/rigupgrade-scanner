@@ -103,7 +103,12 @@ func readDisks() []Disk {
 		d.Removable = readFile(dir+"/removable") == "1"
 		if bus == "nvme" {
 			// dir/device is the NVMe controller; its "device" is the PCI function, whose parent is the port.
-			pci, _ := filepath.EvalSymlinks(dir + "/device/device")
+			pci, err := filepath.EvalSymlinks(dir + "/device/device")
+			if err != nil { // multipath: dir/device is the subsystem; take its first controller
+				if m, _ := filepath.Glob(dir + "/device/nvme*/device"); len(m) > 0 {
+					pci, _ = filepath.EvalSymlinks(m[0])
+				}
+			}
 			if l := gtGen(readFile(pci + "/current_link_speed")); l > 0 {
 				d.PCIe = &PCIe{Link: l, Dev: gtGen(readFile(pci + "/max_link_speed")), Slot: gtGen(readFile(filepath.Dir(pci) + "/max_link_speed"))}
 			}
