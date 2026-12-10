@@ -9,12 +9,6 @@ import (
 	"unsafe"
 )
 
-type PCIe struct {
-	Link int `json:"link_gen,omitempty"` // generation the drive is running at now
-	Dev  int `json:"dev_gen,omitempty"`  // highest generation the drive supports
-	Slot int `json:"slot_gen,omitempty"` // highest generation of the port (slot) above it
-}
-
 type guid struct {
 	d1     uint32
 	d2, d3 uint16

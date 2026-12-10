@@ -5,6 +5,13 @@ import (
 	"encoding/json"
 )
 
+// PCIe generations of an NVMe drive. Only small integers leave the program.
+type PCIe struct {
+	Link int `json:"link_gen,omitempty"` // generation the drive is running at now
+	Dev  int `json:"dev_gen,omitempty"`  // highest generation the drive supports
+	Slot int `json:"slot_gen,omitempty"` // highest generation of the port (slot) above it
+}
+
 type Disk struct {
 	Model     string `json:"model,omitempty"`
 	Bus       string `json:"bus"`     // sata, nvme, usb, ata, sas, raid, sd, other

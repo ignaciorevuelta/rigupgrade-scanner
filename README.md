@@ -50,3 +50,16 @@ go test ./...
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Linux
+
+`build.ps1` also writes `rigupgrade-scanner-linux` (static, no dependencies) next to the exe. It sends the same
+payload, read from sysfs instead of Windows APIs:
+
+- Make and model: `/sys/class/dmi/id/*` (readable by any user).
+- Memory: the raw SMBIOS table at `/sys/firmware/dmi/tables/DMI`, parsed by the same `smbios.go`. It is
+  readable only by root, so run `sudo ./rigupgrade-scanner-linux` for a full report; without sudo the report
+  says the memory is unknown.
+- Disks: `/sys/block/*` (vendor, model, size, rotational, removable; never the serial). NVMe PCIe generations
+  come from `current_link_speed` / `max_link_speed` of the drive and of the port above it.
+- Under sudo it only prints the link (a browser started as root misbehaves); otherwise it also runs `xdg-open`.

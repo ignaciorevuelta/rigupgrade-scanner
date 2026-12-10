@@ -1,4 +1,4 @@
-# Builds (and optionally signs) RigUpgradeScanner.exe.
+# Builds (and optionally signs) RigUpgradeScanner.exe, plus the unsigned Linux build next to it.
 #   .\build.ps1                                  -> web\download\RigUpgradeScanner.exe, unsigned
 #   .\build.ps1 -BaseUrl http://localhost:8787 -Out $env:TEMP\scan.exe   -> local test build
 #   $env:RIGUPGRADE_CERT = "<thumbprint>"; .\build.ps1                   -> signed release
@@ -22,6 +22,12 @@ try {
     $env:GOOS = "windows"; $env:GOARCH = "amd64"; $env:CGO_ENABLED = "0"
     go build -trimpath -ldflags "-s -w -H windowsgui -X main.baseURL=$BaseUrl" -o $Out .
     if ($LASTEXITCODE) { throw "build failed" }
+
+    # Linux build: same payload, read from sysfs (sudo for memory details). Not signed.
+    $env:GOOS = "linux"
+    go build -trimpath -ldflags "-s -w -X main.baseURL=$BaseUrl" -o (Join-Path (Split-Path $Out) "rigupgrade-scanner-linux") .
+    if ($LASTEXITCODE) { throw "linux build failed" }
+    $env:GOOS = "windows"
 
     if ($CertThumbprint) {
         # Built into Windows PowerShell, so no Windows SDK (signtool) is needed.
